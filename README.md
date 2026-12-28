@@ -1,14 +1,28 @@
 # Physical Layer Authentication for QKD Networks
 
-**Phòng thực hành xác thực lớp vật lý cho mạng phân phối khóa lượng tử** · Python 3.12 · Streamlit · Giao diện tiếng Việt
+## [▶ Mở mô phỏng ngay trên trình duyệt](https://manhhoang160805-hust.github.io/PLAforQKDNetworks/)
 
-A1 và B1 cùng báo thẻ hợp lệ, QBER mẫu bằng 0%. Tại sao A1 vẫn giữ `110` còn B1 giữ `111`? Chọn **Lỗi tại 6** để theo dõi từng bit qua khâu sàng lọc, so mẫu và kiểm bản ghi.
+**Không cần cài Python hay đăng nhập GitHub.** Mở liên kết trên bằng trình duyệt để xem bài thực hành xác thực lớp vật lý cho mạng phân phối khóa lượng tử.
+
+### Thử trong một phút
+
+1. Mở [Phiên chuẩn](https://manhhoang160805-hust.github.io/PLAforQKDNetworks/#phien-1). Alice và Bob đều giữ `110`.
+2. Chọn [Lỗi tại 6](https://manhhoang160805-hust.github.io/PLAforQKDNetworks/#phien-2). Hai thẻ vẫn khớp, QBER mẫu bằng 0%, nhưng Bob giữ `111`. Vị trí 6 nằm ngoài mẫu.
+3. Mở [Tự đổi bit](https://manhhoang160805-hust.github.io/PLAforQKDNetworks/#thu), nhấn **Đưa 6 vào mẫu**. QBER đổi thành 50%. Bấm các số ở hàng **Bit Bob** để thử cách khác.
+
+**Dùng khi không có mạng** · Chọn **Tải bản ngoại tuyến** cuối trang mô phỏng. Giữ tệp HTML vừa tải và nhấp đúp để mở lại. Nếu đã có [bản ZIP của dự án](https://github.com/manhhoang160805-hust/PLAforQKDNetworks/archive/refs/heads/main.zip), giải nén rồi mở `docs/index.html`.
+
+Trình duyệt tính trực tiếp phần đổi bit và lấy mẫu. Các màn hình còn lại dùng 235 dòng kết quả từ Python, cho phép chọn 20 tình huống và các cấu hình chip, mạng, sợi, khóa ròng và kho SDN. Để tự chạy lại thuật toán, đổi tham số ngoài danh sách hoặc khảo sát nhiễu Raman, dùng bản Python bên dưới.
 
 [Hướng dẫn thực hành](docs/THUC_HANH.md) · [Phiếu học một phiên](MOT_PHIEN.md) · [Bộ 20 kết quả](examples/sessions.csv) · [Phương pháp và giới hạn](docs/MO_HINH.md)
 
-## Khởi động
+## Bản Python đầy đủ
 
-Tạo môi trường riêng sau khi tải repo. Chạy lệnh từ thư mục có `app.py`.
+**Windows, không cần gõ lệnh** · Cài Python 3.12 nếu máy chưa có, [tải ZIP](https://github.com/manhhoang160805-hust/PLAforQKDNetworks/archive/refs/heads/main.zip), giải nén toàn bộ và nhấp đúp `CHAY_MO_PHONG.bat` cạnh `app.py`. Lần đầu cần Internet để cài thư viện vào thư mục riêng `.venv`. Giữ cửa sổ lệnh khi sử dụng. Nếu trình duyệt chưa tự mở, chọn địa chỉ hiện trong cửa sổ. Nhấn Ctrl+C để dừng.
+
+### Chạy từ dòng lệnh
+
+Nếu đã tải ZIP và giải nén, mở terminal ở thư mục có `app.py` và bỏ qua hai lệnh đầu. Nếu dùng Git, chạy từ dòng đầu tiên.
 
 **Windows PowerShell**
 
@@ -85,6 +99,8 @@ Dùng Python của môi trường vừa tạo. Trên Linux hoặc macOS, thay `.
 - Lệnh đầu chạy kiểm thử chức năng và giao diện Streamlit.
 - Lệnh thứ hai tạo sáu CSV trong `exports/`. Chọn `--output ten_thu_muc` để giữ riêng từng lần chạy. Những file trùng tên trong thư mục đích sẽ được ghi lại.
 - Lệnh cuối mở [tám bài học từng bước](http://127.0.0.1:8502) ở một terminal khác nếu cần. Bài 5 có một phiên một chiều, kiểm hai chiều và lịch mạng một chiều. Bản chính ở cổng 8503 có lịch mạng hai chiều.
+
+Để dựng lại bản web từ các CSV trong `examples/` và giao diện `web/demo.html`, chạy `python build_demo.py` bằng Python của môi trường đã cài. Lệnh `python build_demo.py --check` đối chiếu lại tệp `docs/index.html`. Bản web chứa dữ liệu và giao diện trong một tệp.
 
 ## Phạm vi kết luận
 
